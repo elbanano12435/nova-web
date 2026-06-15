@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"></meta>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA — Matriz de Agentes IA</title>
+<meta name="description" content="NOVA — Ecosistema de agentes de inteligencia artificial para los negocios de Colombia. MAGNUS, AXON, BARBER IA, CORTEX y MENTOR IA.">
+<meta name="theme-color" content="#050505">
+
+<!-- Open Graph -->
+<meta property="og:title" content="NOVA — Matriz de Agentes IA">
+<meta property="og:description" content="El ecosistema de IA que redefine el mañana. Agentes autónomos para tu negocio y tu vida.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/nova-n.png">
+
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"></link>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"></link>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></link>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/nova-n.png">
 <script>
   tailwind.config = {
     theme: {
@@ -22,18 +32,15 @@
   html { scroll-behavior: smooth; background: #050505; }
   body { margin: 0; font-family: "Space Grotesk", sans-serif; }
 
-  /* ---- logo N (pieza 3D negra sobre fondo oscuro: halo de neón + realce) ---- */
   .logo-n {
     filter: brightness(1.9) contrast(1.05)
             drop-shadow(0 0 14px var(--accent-glow))
             drop-shadow(0 2px 30px var(--accent-glow));
   }
-  /* en viewports bajos, reducir el logo del hero para que todo respire */
   @media (max-height: 700px) {
     .hero-logo { width: 4.5rem !important; margin-bottom: 1.5rem !important; }
   }
 
-  /* ---- glows de fondo ---- */
   .hero-glow {
     position: absolute; inset: 0; pointer-events: none;
     opacity: var(--glow-opacity, 0.55);
@@ -53,7 +60,6 @@
     text-shadow: 0 0 40px var(--accent-glow);
   }
 
-  /* ---- CTA: brillo perimetral rotatorio ---- */
   @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
   .glow-btn::before {
     content: ""; position: absolute; inset: -1px; border-radius: 9999px;
@@ -72,7 +78,6 @@
     .glow-btn::before, .glow-btn::after { animation: none; background: var(--accent); }
   }
 
-  /* ---- ecualizador de voz ---- */
   .eq-bar {
     transform-origin: center;
     animation: eq 1s ease-in-out infinite alternate;
@@ -84,18 +89,44 @@
   }
   @media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; } }
 
-  /* ---- caret de terminal ---- */
+  .animate-modal-fade { animation: modal-fade 0.25s ease both; }
+  .animate-modal-pop { animation: modal-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modal-pop {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .flow-line {
+    stroke-dasharray: 5 16;
+    stroke-linecap: round;
+    animation: line-flow linear infinite;
+  }
+  @keyframes line-flow {
+    to { stroke-dashoffset: -210; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flow-line { animation: none; stroke-dasharray: none; } }
+
+  .node-dot {
+    opacity: 0.25;
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: node-pulse 4s ease-in-out infinite;
+  }
+  @keyframes node-pulse {
+    0%, 100% { opacity: 0.18; }
+    50% { opacity: 0.55; }
+  }
+  @media (prefers-reduced-motion: reduce) { .node-dot { animation: none; } }
+
   .caret { animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* ---- entrada del simulador al cambiar de agente ---- */
   .sim-enter { animation: sim-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   @keyframes sim-in {
     from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(6px); }
     to   { opacity: 1; transform: none; filter: none; }
   }
 
-  /* ---- entradas del hero ---- */
   @media (prefers-reduced-motion: no-preference) {
     .animate-fade-1, .animate-fade-2, .animate-fade-3 {
       animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -112,13 +143,12 @@
 <body>
 <div id="root"></div>
 
+<!-- React de PRODUCCIÓN (sin Babel en runtime: el JSX ya viene compilado) -->
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="nova-sim.jsx"></script>
-<script type="text/babel" src="nova-details.jsx"></script>
-<script type="text/babel" src="nova-app.jsx"></script>
+<!-- Componentes NOVA ya compilados a JS plano -->
+<script src="components.js" defer></script>
 </body>
 </html>
